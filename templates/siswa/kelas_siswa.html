@@ -1,0 +1,230 @@
+{% extends "siswa/base_siswa.html" %}
+
+{% block title %}Kelas {{ kelas.nama_kelas }} - Socratix{% endblock %}
+{% block page_title %}{{ kelas.nama_kelas }}{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<nav class="flex mb-6" aria-label="Breadcrumb">
+    <ol class="inline-flex items-center space-x-1 md:space-x-3">
+        <li class="inline-flex items-center">
+            <a href="{{ url_for('dashboard_siswa') }}" class="inline-flex items-center text-sm font-medium text-gray-700 hover:text-blue-600">
+                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
+                </svg>
+                Dashboard
+            </a>
+        </li>
+        <li>
+            <div class="flex items-center">
+                <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span class="ml-1 text-sm font-medium text-gray-500 md:ml-2">{{ kelas.nama_kelas }}</span>
+            </div>
+        </li>
+    </ol>
+</nav>
+
+<!-- Class Header -->
+<div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg shadow-sm mb-6 text-white">
+    <div class="px-6 py-8">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <h1 class="text-3xl font-bold">{{ kelas.nama_kelas }}</h1>
+                <p class="mt-2 text-blue-100">Kode Kelas: {{ kelas.kode_kelas }}</p>
+                {% if kelas.guru %}
+                <p class="mt-1 text-blue-100">Guru: {{ kelas.guru.nama_lengkap }}</p>
+                {% endif %}
+            </div>
+            <div class="mt-4 sm:mt-0">
+                <div class="bg-white/20 backdrop-blur-sm rounded-lg px-4 py-3">
+                    <p class="text-sm text-blue-100">Total Tugas</p>
+                    <p class="text-2xl font-bold">{{ tugas_list|length }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+        <div class="flex items-center">
+            <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+                    <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+            </div>
+            <div class="ml-4">
+                <p class="text-sm font-medium text-gray-600">Tugas Pending</p>
+                <p class="text-2xl font-semibold text-gray-900">
+                    {{ tugas_list|selectattr("status_pengerjaan", "equalto", "Belum Dikerjakan")|list|length }}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+        <div class="flex items-center">
+            <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center">
+                    <svg class="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+            </div>
+            <div class="ml-4">
+                <p class="text-sm font-medium text-gray-600">Sedang Dikerjakan</p>
+                <p class="text-2xl font-semibold text-gray-900">
+                    {{ tugas_list|selectattr("status_pengerjaan", "equalto", "Sedang Dikerjakan")|list|length }}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+        <div class="flex items-center">
+            <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                    <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+            </div>
+            <div class="ml-4">
+                <p class="text-sm font-medium text-gray-600">Selesai</p>
+                <p class="text-2xl font-semibold text-gray-900">
+                    {{ tugas_list|selectattr("status_pengerjaan", "equalto", "Selesai")|list|length }}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tasks List -->
+<div class="bg-white rounded-lg shadow-sm border border-gray-200">
+    <div class="px-6 py-4 border-b border-gray-200">
+        <h2 class="text-lg font-semibold text-gray-900">Daftar Tugas</h2>
+    </div>
+    
+    {% if tugas_list %}
+    <div class="divide-y divide-gray-200">
+        {% for tugas in tugas_list %}
+        <div class="p-6 hover:bg-gray-50 transition-colors duration-200">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex-1">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="ml-4 flex-1">
+                            <h3 class="text-lg font-medium text-gray-900">{{ tugas.judul_tugas }}</h3>
+                            {% if tugas.deskripsi %}
+                            <p class="mt-1 text-sm text-gray-600">{{ tugas.deskripsi }}</p>
+                            {% endif %}
+                            
+                            <!-- Task metadata -->
+                            <div class="mt-2 flex flex-wrap items-center gap-4 text-sm text-gray-500">
+                                {% if tugas.deadline %}
+                                <div class="flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Deadline: {{ tugas.deadline.strftime('%d %b %Y, %H:%M') }}
+                                </div>
+                                {% endif %}
+                                
+                                {% if tugas.total_soal %}
+                                <div class="flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                                    </svg>
+                                    {{ tugas.total_soal }} soal
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4 sm:mt-0 sm:ml-6 flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                    <!-- Status Badge -->
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                        {% if tugas.status_pengerjaan == 'Selesai' %}
+                        bg-green-100 text-green-800
+                        {% elif tugas.status_pengerjaan == 'Sedang Dikerjakan' %}
+                        bg-yellow-100 text-yellow-800
+                        {% else %}
+                        bg-gray-100 text-gray-800
+                        {% endif %}">
+                        {{ tugas.status_pengerjaan }}
+                    </span>
+                    
+                    <!-- Action Button -->
+                    <a href="{{ url_for('kerjakan_tugas', id_tugas=tugas.id) }}" 
+                       class="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors duration-200">
+                        {% if tugas.status_pengerjaan == 'Selesai' %}
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                        Lihat Hasil
+                        {% elif tugas.status_pengerjaan == 'Sedang Dikerjakan' %}
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                        </svg>
+                        Lanjutkan
+                        {% else %}
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                        </svg>
+                        Mulai Kerjakan
+                        {% endif %}
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Progress Bar (for in-progress tasks) -->
+            {% if tugas.status_pengerjaan == 'Sedang Dikerjakan' and tugas.progress %}
+            <div class="mt-4 ml-14">
+                <div class="flex items-center">
+                    <div class="flex-1">
+                        <div class="bg-gray-200 rounded-full h-2">
+                            <div class="bg-blue-600 h-2 rounded-full" style="width: {{ tugas.progress }}%"></div>
+                        </div>
+                    </div>
+                    <span class="ml-2 text-sm text-gray-600">{{ tugas.progress }}% selesai</span>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <!-- Empty State -->
+    <div class="text-center py-12">
+        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+        </svg>
+        <h3 class="mt-2 text-sm font-medium text-gray-900">Belum ada tugas</h3>
+        <p class="mt-1 text-sm text-gray-500">Hore! Belum ada tugas di kelas ini. Nikmati waktu luang Anda!</p>
+        <div class="mt-6">
+            <a href="{{ url_for('dashboard_siswa') }}" 
+               class="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors duration-200">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Kembali ke Dashboard
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

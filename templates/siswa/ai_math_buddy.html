@@ -1,0 +1,317 @@
+{% extends "siswa/base_siswa.html" %}
+
+{% block title %}AI Math Buddy - Socratix{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 mb-6">
+    <div class="px-6 py-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center mr-4">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900">AI Math Buddy</h1>
+                    <p class="text-gray-600">Tanya apa saja tentang matematika! 🤖✨</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+                    🧠 AI Powered
+                </span>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                    ✨ Bebas Bertanya
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Welcome Card -->
+<div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl border border-purple-200 p-6 mb-6">
+    <div class="text-center">
+        <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+            </svg>
+        </div>
+        <h2 class="text-xl font-bold text-purple-800 mb-2">Selamat datang di AI Math Buddy!</h2>
+        <p class="text-gray-700 mb-4">Aku siap membantu kamu dengan segala pertanyaan matematika. Mulai dari aljabar, geometri, trigonometri, sampai kalkulus!</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+            <div class="bg-white rounded-lg p-4 border border-purple-100">
+                <div class="text-2xl mb-2">📚</div>
+                <h3 class="font-semibold text-gray-800">Pembelajaran</h3>
+                <p class="text-sm text-gray-600">Konsep dasar sampai lanjutan</p>
+            </div>
+            <div class="bg-white rounded-lg p-4 border border-purple-100">
+                <div class="text-2xl mb-2">🔍</div>
+                <h3 class="font-semibold text-gray-800">Problem Solving</h3>
+                <p class="text-sm text-gray-600">Bantuan step-by-step</p>
+            </div>
+            <div class="bg-white rounded-lg p-4 border border-purple-100">
+                <div class="text-2xl mb-2">🎨</div>
+                <h3 class="font-semibold text-gray-800">Visualisasi</h3>
+                <p class="text-sm text-gray-600">Gambar dan diagram AI</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Chat Interface -->
+<div class="grid grid-cols-1 xl:grid-cols-5 gap-6">
+    <!-- Chat Area -->
+    <div class="xl:col-span-3">
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 flex flex-col h-[70vh]">
+            <!-- Chat Header -->
+            <div class="px-6 py-4 border-b border-gray-200 bg-gradient-to-r from-purple-50 to-pink-50">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center mr-3">
+                        <span class="text-white font-bold text-sm">AI</span>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900">Math Buddy Assistant</h3>
+                        <p class="text-sm text-gray-600">Siap membantu 24/7</p>
+                    </div>
+                    <div class="ml-auto">
+                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-green-100 text-green-800">
+                            <div class="w-2 h-2 bg-green-400 rounded-full mr-1"></div>
+                            Online
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chat Messages -->
+            <div id="chat-area" class="flex-1 p-6 overflow-y-auto space-y-6 bg-gray-50">
+                <!-- Initial AI Message -->
+                <div class="flex gap-3">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">AI</span>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-lg p-4 max-w-md shadow-sm">
+                        <p class="text-gray-800">Hai! 👋 Aku AI Math Buddy-mu! Tanya apa saja tentang matematika - dari yang simple sampai yang challenging. Aku siap bantu dengan penjelasan yang mudah dipahami dan visualisasi keren! 🎨✨</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chat Input -->
+            <div class="p-4 border-t border-gray-200 bg-white">
+                <div class="flex gap-3">
+                    <div class="flex-1">
+                        <textarea 
+                            id="input-pertanyaan" 
+                            placeholder="Tanya apa saja tentang matematika... (contoh: 'Bagaimana cara menyelesaikan persamaan kuadrat?')"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
+                            rows="2"
+                        ></textarea>
+                    </div>
+                    <button 
+                        id="tombol-kirim" 
+                        class="px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-medium rounded-lg hover:from-purple-600 hover:to-pink-600 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 transition-all duration-200 disabled:opacity-50"
+                    >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Visualization Panel -->
+    <div class="xl:col-span-2">
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 h-[70vh] flex flex-col">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-900 flex items-center">
+                    <svg class="w-5 h-5 mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    Visual Helper
+                </h3>
+                <p class="text-sm text-gray-600 mt-1">Visualisasi akan muncul di sini</p>
+            </div>
+            <div id="visualisasi-area" class="flex-1 p-6 flex items-center justify-center">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <p class="text-sm text-gray-600">Tanya sesuatu untuk melihat visualisasi! 🎨</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Questions -->
+<div class="mt-6 bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+    <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+        <svg class="w-5 h-5 mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+        </svg>
+        Pertanyaan Cepat
+    </h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        <button onclick="askQuickQuestion('Bagaimana cara menyelesaikan persamaan kuadrat?')" class="text-left p-3 border border-purple-200 rounded-lg hover:bg-purple-50 transition-colors duration-200">
+            <div class="font-medium text-purple-800">Persamaan Kuadrat</div>
+            <div class="text-sm text-gray-600">Rumus ABC dan pemfaktoran</div>
+        </button>
+        <button onclick="askQuickQuestion('Apa itu teorema Pythagoras dan bagaimana menggunakannya?')" class="text-left p-3 border border-purple-200 rounded-lg hover:bg-purple-50 transition-colors duration-200">
+            <div class="font-medium text-purple-800">Teorema Pythagoras</div>
+            <div class="text-sm text-gray-600">a² + b² = c²</div>
+        </button>
+        <button onclick="askQuickQuestion('Bagaimana cara menghitung luas dan keliling lingkaran?')" class="text-left p-3 border border-purple-200 rounded-lg hover:bg-purple-50 transition-colors duration-200">
+            <div class="font-medium text-purple-800">Lingkaran</div>
+            <div class="text-sm text-gray-600">Luas dan keliling</div>
+        </button>
+        <button onclick="askQuickQuestion('Jelaskan konsep turunan dalam kalkulus')" class="text-left p-3 border border-purple-200 rounded-lg hover:bg-purple-50 transition-colors duration-200">
+            <div class="font-medium text-purple-800">Turunan</div>
+            <div class="text-sm text-gray-600">Konsep dasar kalkulus</div>
+        </button>
+        <button onclick="askQuickQuestion('Bagaimana cara menyelesaikan sistem persamaan linear?')" class="text-left p-3 border border-purple-200 rounded-lg hover:bg-purple-50 transition-colors duration-200">
+            <div class="font-medium text-purple-800">Sistem Persamaan</div>
+            <div class="text-sm text-gray-600">Eliminasi dan substitusi</div>
+        </button>
+        <button onclick="askQuickQuestion('Apa itu fungsi trigonometri dan bagaimana menggunakannya?')" class="text-left p-3 border border-purple-200 rounded-lg hover:bg-purple-50 transition-colors duration-200">
+            <div class="font-medium text-purple-800">Trigonometri</div>
+            <div class="text-sm text-gray-600">Sin, cos, tan</div>
+        </button>
+    </div>
+</div>
+
+<script>
+const inputPertanyaan = document.getElementById('input-pertanyaan');
+const tombolKirim = document.getElementById('tombol-kirim');
+const chatArea = document.getElementById('chat-area');
+const visualisasiArea = document.getElementById('visualisasi-area');
+
+function appendMessage(message, sender) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'flex gap-3';
+    
+    if (sender === 'user') {
+        messageDiv.innerHTML = `
+            <div class="flex-shrink-0 ml-auto">
+                <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-teal-500 rounded-full flex items-center justify-center">
+                    <span class="text-white font-bold text-sm">K</span>
+                </div>
+            </div>
+            <div class="bg-blue-500 text-white rounded-lg p-4 max-w-md shadow-sm ml-auto">
+                <p>${message}</p>
+            </div>
+        `;
+    } else {
+        messageDiv.innerHTML = `
+            <div class="flex-shrink-0">
+                <div class="w-8 h-8 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
+                    <span class="text-white font-bold text-sm">AI</span>
+                </div>
+            </div>
+            <div class="bg-white border border-gray-200 rounded-lg p-4 max-w-md shadow-sm">
+                <div class="ai-response text-gray-800">${message}</div>
+            </div>
+        `;
+    }
+    
+    chatArea.appendChild(messageDiv);
+    chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+function askQuickQuestion(question) {
+    inputPertanyaan.value = question;
+    handleSend();
+}
+
+async function handleSend() {
+    const pertanyaan = inputPertanyaan.value.trim();
+    if (!pertanyaan) return;
+    
+    // Show user message
+    appendMessage(pertanyaan, 'user');
+    inputPertanyaan.value = '';
+    
+    // Disable input
+    inputPertanyaan.disabled = true;
+    tombolKirim.disabled = true;
+    
+    // Show loading
+    appendMessage('🤔 Sedang berpikir...', 'ai');
+    visualisasiArea.innerHTML = `
+        <div class="text-center">
+            <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-4 mx-auto animate-pulse">
+                <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+            </div>
+            <p class="text-sm text-gray-600">Generating response...</p>
+        </div>
+    `;
+    
+    try {
+        // Remove loading message
+        chatArea.removeChild(chatArea.lastChild);
+        
+        const response = await fetch('/api/ai-math-buddy-chat', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                pertanyaan: pertanyaan
+            })
+        });
+        
+        const data = await response.json();
+        
+        // Show AI response
+        appendMessage(data.umpan_balik, 'ai');
+        
+        // Update visualization
+        visualisasiArea.innerHTML = data.visualisasi;
+        
+    } catch (error) {
+        console.error('Error:', error);
+        appendMessage('Maaf, ada masalah teknis. Coba lagi ya! 😅', 'ai');
+        visualisasiArea.innerHTML = `
+            <div class="text-center">
+                <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                    <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <p class="text-sm text-gray-600">Connection error</p>
+            </div>
+        `;
+    } finally {
+        // Re-enable input
+        inputPertanyaan.disabled = false;
+        tombolKirim.disabled = false;
+        inputPertanyaan.focus();
+    }
+}
+
+// Event listeners
+if (tombolKirim && inputPertanyaan) {
+    tombolKirim.addEventListener('click', handleSend);
+    
+    inputPertanyaan.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            handleSend();
+        }
+    });
+    
+    // Auto-resize textarea
+    inputPertanyaan.addEventListener('input', function() {
+        this.style.height = 'auto';
+        this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+    });
+}
+</script>
+{% endblock %}

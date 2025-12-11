@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socratix - Platform Belajar Matematika</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Animation classes */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        .fade-out {
+            animation: fadeOut 0.4s ease-in forwards;
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        
+        .slide-out-left {
+            animation: slideOutLeft 0.4s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+        }
+
+        /* Keyframe animations */
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeOut {
+            from { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+            to { 
+                opacity: 0; 
+                transform: translateY(-20px);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from { 
+                transform: translateX(100%); 
+                opacity: 0;
+            }
+            to { 
+                transform: translateX(0); 
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideOutLeft {
+            from { 
+                transform: translateX(0); 
+                opacity: 1;
+            }
+            to { 
+                transform: translateX(-100%); 
+                opacity: 0;
+            }
+        }
+
+        /* Initial states */
+        .login-form {
+            display: none;
+            opacity: 0;
+        }
+        
+        .login-form.active {
+            display: block;
+        }
+
+        /* Smooth transitions */
+        .transition-smooth {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Background with image */
+        .bg-with-image {
+            background-image: url('{{ url_for("static", filename="images/Soc.png") }}');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        /* White overlay to maintain readability */
+        /* .white-overlay {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(2px);
+        } */
+    </style>
+</head>
+<body class="bg-with-image min-h-screen flex items-center justify-center p-4">
+    <div class="white-overlay fixed inset-0"></div>
+    <div class="w-full max-w-4xl mx-auto relative z-10">
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen" class="text-center">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 mb-8 fade-in">
+                <img src="{{ url_for('static', filename='images/logo_singel.png') }}" alt="Socratix Logo" class="h-32 md:h-48 mx-auto mb-6">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Socratix</h1>
+                <p class="text-xl md:text-2xl text-gray-600 mb-2">Platform Belajar Matematika</p>
+                <p class="text-lg text-gray-500 mb-12">Interaktif Berbasis AI</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+                    <button onclick="showLoginForm('guru')" class="group p-8 bg-gradient-to-r from-orange-50 to-orange-100 hover:from-orange-100 hover:to-orange-200 border-2 border-orange-200 hover:border-orange-300 rounded-2xl transition-all duration-300 transform hover:scale-105">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-orange-600 transition-colors">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                </svg>
+                            </div>
+                            <h2 class="text-2xl font-bold text-orange-800 mb-2">Portal Guru</h2>
+                            <p class="text-gray-600">Kelola kelas, buat tugas, dan pantau kemajuan siswa</p>
+                        </div>
+                    </button>
+                    
+                    <button onclick="showLoginForm('siswa')" class="group p-8 bg-gradient-to-r from-teal-50 to-teal-100 hover:from-teal-100 hover:to-teal-200 border-2 border-teal-200 hover:border-teal-300 rounded-2xl transition-all duration-300 transform hover:scale-105">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-teal-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-teal-600 transition-colors">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                            </div>
+                            <h2 class="text-2xl font-bold text-teal-800 mb-2">Portal Siswa</h2>
+                            <p class="text-gray-600">Kerjakan tugas, berlatih soal, dan dapatkan bimbingan AI</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Form for Guru -->
+        <div id="loginGuruForm" class="login-form">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl font-bold text-orange-600 mb-2">Portal Guru</h2>
+                    <p class="text-gray-500">Selamat datang kembali!</p>
+                </div>
+
+                {% if error and show_form == 'guru' %}
+                    <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-md mb-6" role="alert">
+                        <p>{{ error }}</p>
+                    </div>
+                {% endif %}
+
+                <form action="{{ url_for('login_guru') }}" method="POST" class="space-y-6 max-w-md mx-auto">
+                    <div>
+                        <label for="username_guru" class="block text-gray-700 text-sm font-semibold mb-2">Username</label>
+                        <input type="text" id="username_guru" name="username" class="appearance-none border-2 border-gray-200 rounded-xl w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all" required>
+                    </div>
+                    <div>
+                        <label for="password_guru" class="block text-gray-700 text-sm font-semibold mb-2">Password</label>
+                        <input type="password" id="password_guru" name="password" class="appearance-none border-2 border-gray-200 rounded-xl w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent transition-all" required>
+                    </div>
+                    <div class="space-y-4">
+                        <button type="submit" class="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-bold py-3 px-4 rounded-xl focus:outline-none focus:shadow-outline transition-all duration-300 transform hover:scale-105">
+                            Masuk sebagai Guru
+                        </button>
+                        <button type="button" onclick="backToWelcome()" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 px-4 rounded-xl focus:outline-none transition-all duration-300">
+                            ← Kembali
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Login Form for Siswa -->
+        <div id="loginSiswaForm" class="login-form">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl font-bold text-teal-600 mb-2">Portal Siswa</h2>
+                    <p class="text-gray-500">Siap untuk belajar?</p>
+                </div>
+
+                {% if error and show_form == 'siswa' %}
+                    <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-md mb-6" role="alert">
+                        <p>{{ error }}</p>
+                    </div>
+                {% endif %}
+
+                <form action="{{ url_for('login_siswa') }}" method="POST" class="space-y-6 max-w-md mx-auto">
+                    <div>
+                        <label for="username_siswa" class="block text-gray-700 text-sm font-semibold mb-2">Username</label>
+                        <input type="text" id="username_siswa" name="username" class="appearance-none border-2 border-gray-200 rounded-xl w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-teal-400 focus:border-transparent transition-all" required>
+                    </div>
+                    <div>
+                        <label for="password_siswa" class="block text-gray-700 text-sm font-semibold mb-2">Password</label>
+                        <input type="password" id="password_siswa" name="password" class="appearance-none border-2 border-gray-200 rounded-xl w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-teal-400 focus:border-transparent transition-all" required>
+                    </div>
+                    <div class="space-y-4">
+                        <button type="submit" class="w-full bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white font-bold py-3 px-4 rounded-xl focus:outline-none focus:shadow-outline transition-all duration-300 transform hover:scale-105">
+                            Masuk sebagai Siswa
+                        </button>
+                        <button type="button" onclick="backToWelcome()" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 px-4 rounded-xl focus:outline-none transition-all duration-300">
+                            ← Kembali
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animation state management
+        let isAnimating = false;
+
+        function showLoginForm(role) {
+            if (isAnimating) return; // Prevent multiple animations
+            
+            isAnimating = true;
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            const loginGuruForm = document.getElementById('loginGuruForm');
+            const loginSiswaForm = document.getElementById('loginSiswaForm');
+            
+            // Start fade-out animation for welcome screen
+            welcomeScreen.classList.add('fade-out');
+            
+            setTimeout(() => {
+                welcomeScreen.style.display = 'none';
+                welcomeScreen.classList.remove('fade-out');
+                
+                // Show appropriate login form
+                if (role === 'guru') {
+                    loginGuruForm.classList.add('active');
+                    loginGuruForm.classList.add('slide-in-right');
+                    setTimeout(() => {
+                        document.getElementById('username_guru').focus();
+                        isAnimating = false;
+                    }, 100);
+                } else if (role === 'siswa') {
+                    loginSiswaForm.classList.add('active');
+                    loginSiswaForm.classList.add('slide-in-right');
+                    setTimeout(() => {
+                        document.getElementById('username_siswa').focus();
+                        isAnimating = false;
+                    }, 100);
+                }
+            }, 400); // Wait for fade-out to complete
+        }
+        
+        function backToWelcome() {
+            if (isAnimating) return; // Prevent multiple animations
+            
+            isAnimating = true;
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            const loginGuruForm = document.getElementById('loginGuruForm');
+            const loginSiswaForm = document.getElementById('loginSiswaForm');
+            
+            // Start slide-out animation for active login form
+            const activeForm = loginGuruForm.classList.contains('active') ? loginGuruForm : loginSiswaForm;
+            activeForm.classList.add('slide-out-left');
+            
+            setTimeout(() => {
+                // Reset all forms
+                loginGuruForm.classList.remove('active', 'slide-in-right', 'slide-out-left');
+                loginSiswaForm.classList.remove('active', 'slide-in-right', 'slide-out-left');
+                
+                // Show welcome screen with fade-in
+                welcomeScreen.style.display = 'block';
+                welcomeScreen.classList.add('fade-in');
+                
+                setTimeout(() => {
+                    welcomeScreen.classList.remove('fade-in');
+                    isAnimating = false;
+                }, 600);
+            }, 400); // Wait for slide-out to complete
+        }
+
+        // Clean up animations after they complete
+        function cleanupAnimations() {
+            const elements = document.querySelectorAll('.fade-in, .fade-out, .slide-in-right, .slide-out-left');
+            elements.forEach(el => {
+                el.addEventListener('animationend', function() {
+                    this.classList.remove('fade-in', 'fade-out', 'slide-in-right', 'slide-out-left');
+                });
+            });
+        }
+
+        // Handle error states and initial load
+        document.addEventListener('DOMContentLoaded', function() {
+            cleanupAnimations();
+            
+            // Check if we need to show login form due to error or direct access
+            const showForm = '{{ show_form if show_form else "" }}';
+            const currentPath = window.location.pathname;
+            
+            if (showForm === 'guru' || currentPath.includes('/guru/login')) {
+                setTimeout(() => showLoginForm('guru'), 100);
+            } else if (showForm === 'siswa' || currentPath.includes('/siswa/login')) {
+                setTimeout(() => showLoginForm('siswa'), 100);
+            }
+        });
+
+        // Add smooth hover effects for buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

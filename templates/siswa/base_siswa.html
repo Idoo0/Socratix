@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Siswa - Socratix{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar-transition { transition: transform 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Mobile sidebar overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-gray-900 bg-opacity-50 z-40 lg:hidden hidden"></div>
+    
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-xl transform -translate-x-full lg:translate-x-0 sidebar-transition">
+        <!-- Logo -->
+        <div class="flex items-center justify-center p-6 border-b border-gray-200">
+                <img src="{{ url_for('static', filename='images/logo_singel.png') }}" alt="Socratix Logo" class="h-12 w-auto">
+                <div class="ml-3">
+                    <h1 class="text-xl font-bold text-gray-800">Socratix</h1>
+                    <p class="text-sm text-blue-600 font-medium">Portal Siswa</p>
+                </div>
+            </div>
+
+        <!-- User Info -->
+        <div class="p-6 border-b border-gray-200">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+                        <span class="text-white font-semibold text-sm">
+                            {{ session.nama_lengkap[0].upper() if session.nama_lengkap else 'S' }}
+                        </span>
+                    </div>
+                </div>
+                <div class="ml-3">
+                    <p class="text-sm font-medium text-gray-900">{{ session.nama_lengkap or 'Siswa' }}</p>
+                    <p class="text-xs text-gray-500">{{ session.username or 'student' }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="mt-6 px-3">
+            <div class="space-y-1">
+                <!-- Dashboard -->
+                <a href="{{ url_for('dashboard_siswa') }}" 
+                   class="flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-200
+                          {% if request.endpoint == 'dashboard_siswa' %}
+                          bg-blue-50 text-blue-700 border-r-2 border-blue-700
+                          {% else %}
+                          text-gray-600 hover:bg-gray-50 hover:text-gray-900
+                          {% endif %}">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h4a2 2 0 012 2v14l-5-3-5 3V5z"></path>
+                    </svg>
+                    Dashboard
+                </a>
+
+                <!-- Kelas -->
+                <a href="{{ url_for('semua_kelas_siswa') }}" 
+                   class="flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-200
+                          {% if request.endpoint == 'semua_kelas_siswa' or request.endpoint == 'kelas_siswa' %}
+                          bg-blue-50 text-blue-700 border-r-2 border-blue-700
+                          {% else %}
+                          text-gray-600 hover:bg-gray-50 hover:text-gray-900
+                          {% endif %}">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                    </svg>
+                    Kelas Saya
+                    {% if kelas_list %}
+                    <span class="ml-auto bg-blue-100 text-blue-800 text-xs font-medium px-2 py-0.5 rounded-full">
+                        {{ kelas_list|length }}
+                    </span>
+                    {% endif %}
+                </a>
+
+                <!-- Tugas -->
+                <a href="{{ url_for('semua_tugas_siswa') }}" 
+                   class="flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-200
+                          {% if request.endpoint == 'semua_tugas_siswa' or request.endpoint == 'kerjakan_tugas' %}
+                          bg-blue-50 text-blue-700 border-r-2 border-blue-700
+                          {% else %}
+                          text-gray-600 hover:bg-gray-50 hover:text-gray-900
+                          {% endif %}">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    Tugas
+                    {% if tugas_pending %}
+                    <span class="ml-auto bg-orange-100 text-orange-800 text-xs font-medium px-2 py-0.5 rounded-full">
+                        {{ tugas_pending }}
+                    </span>
+                    {% endif %}
+                </a>
+
+                <!-- AI Math Buddy - Fitur Baru -->
+                <a href="{{ url_for('ai_math_buddy') }}" 
+                   class="flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-200
+                          {% if request.endpoint == 'ai_math_buddy' %}
+                          bg-purple-50 text-purple-700 border-r-2 border-purple-700
+                          {% else %}
+                          text-gray-600 hover:bg-gray-50 hover:text-gray-900
+                          {% endif %}">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                    AI Math Buddy
+                    <span class="ml-auto bg-purple-100 text-purple-800 text-xs font-medium px-2 py-0.5 rounded-full">
+                        🧠
+                    </span>
+                </a>
+            </div>
+
+            <!-- Kelas List (if exists) -->
+            {% if kelas_list %}
+            <div class="mt-6">
+                <h3 class="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Kelas Anda</h3>
+                <div class="mt-2 space-y-1">
+                    {% for kelas in kelas_list %}
+                    <a href="{{ url_for('kelas_siswa', id_kelas=kelas.id) }}" 
+                       class="flex items-center px-3 py-2 text-sm text-gray-600 rounded-lg hover:bg-gray-50 hover:text-gray-900 transition-colors duration-200">
+                        <div class="w-2 h-2 bg-blue-400 rounded-full mr-3"></div>
+                        <span class="truncate">{{ kelas.nama_kelas }}</span>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </nav>
+
+        <!-- Logout Button -->
+        <div class="absolute bottom-0 w-full p-4 border-t border-gray-200">
+            <a href="{{ url_for('logout_siswa') }}" 
+               class="flex items-center w-full px-3 py-2 text-sm font-medium text-red-600 rounded-lg hover:bg-red-50 transition-colors duration-200">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                </svg>
+                Logout
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="lg:pl-64">
+        <!-- Top Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-30">
+            <div class="px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <!-- Mobile menu button -->
+                    <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Page Title -->
+                    <div class="flex-1 lg:flex-none">
+                        <h1 class="text-lg font-semibold text-gray-900">{% block page_title %}Dashboard{% endblock %}</h1>
+                    </div>
+
+                    <!-- User menu -->
+                    <div class="flex items-center space-x-4">
+                        <!-- Notifications -->
+                        <button class="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.464 9.464a4 4 0 005.656 0"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12a4 4 0 118 0c0 1.121-.464 2.52-1 3.5l-3 4-3-4c-.536-.98-1-2.379-1-3.5z"></path>
+                            </svg>
+                        </button>
+
+                        <!-- User avatar (mobile) -->
+                        <div class="lg:hidden flex items-center">
+                            <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+                                <span class="text-white font-semibold text-sm">
+                                    {{ session.nama_lengkap[0].upper() if session.nama_lengkap else 'S' }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="p-4 sm:p-6 lg:p-8">
+            {% if error %}
+            <div class="mb-6 bg-red-50 border border-red-200 rounded-lg p-4">
+                <div class="flex">
+                    <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <div class="ml-3">
+                        <p class="text-sm text-red-800">{{ error }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if success %}
+            <div class="mb-6 bg-green-50 border border-green-200 rounded-lg p-4">
+                <div class="flex">
+                    <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <div class="ml-3">
+                        <p class="text-sm text-green-800">{{ success }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM Content Loaded - Initializing sidebar');
+            
+            // Mobile sidebar toggle
+            const sidebarOverlay = document.getElementById('sidebar-overlay');
+            const sidebar = document.getElementById('sidebar');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+
+            console.log('Elements found:', {
+                sidebarOverlay: !!sidebarOverlay,
+                sidebar: !!sidebar,
+                mobileMenuBtn: !!mobileMenuBtn
+            });
+
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    console.log('Mobile menu button clicked');
+                    sidebar.classList.toggle('-translate-x-full');
+                    sidebarOverlay.classList.toggle('hidden');
+                });
+            }
+
+            if (sidebarOverlay) {
+                sidebarOverlay.addEventListener('click', function() {
+                    console.log('Sidebar overlay clicked');
+                    sidebar.classList.add('-translate-x-full');
+                    sidebarOverlay.classList.add('hidden');
+                });
+            }
+
+            // Close sidebar on window resize if mobile
+            window.addEventListener('resize', function() {
+                if (window.innerWidth >= 1024) {
+                    if (sidebar) sidebar.classList.remove('-translate-x-full');
+                    if (sidebarOverlay) sidebarOverlay.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

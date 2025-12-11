@@ -1,0 +1,225 @@
+{% extends "siswa/base_siswa.html" %}
+
+{% block title %}Semua Kelas - Socratix{% endblock %}
+{% block page_title %}Semua Kelas{% endblock %}
+
+{% block content %}
+<!-- Header Section -->
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 mb-6">
+    <div class="px-6 py-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">Semua Kelas</h1>
+                <p class="mt-1 text-sm text-gray-600">Kelola dan akses semua kelas yang Anda ikuti</p>
+            </div>
+            <div class="mt-4 sm:mt-0">
+                <div class="bg-blue-50 rounded-lg px-4 py-2">
+                    <p class="text-sm text-blue-600 font-medium">Total: {{ kelas_list|length if kelas_list else 0 }} Kelas</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Content -->
+{% if kelas_list %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Kelas List -->
+    <div class="lg:col-span-2">
+        <div class="space-y-4">
+            {% for kelas in kelas_list %}
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 hover:border-blue-300 hover:shadow-md transition-all duration-200">
+                <div class="p-6">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                                    <span class="text-white font-bold text-lg">
+                                        {{ kelas.nama_kelas[0].upper() if kelas.nama_kelas else 'K' }}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="ml-4 flex-1">
+                                <h3 class="text-lg font-semibold text-gray-900">{{ kelas.nama_kelas }}</h3>
+                                <div class="mt-1 space-y-1">
+                                    <p class="text-sm text-gray-600">
+                                        <span class="font-medium">Kode:</span> 
+                                        <span class="font-mono bg-gray-100 px-2 py-0.5 rounded text-xs">{{ kelas.kode_kelas }}</span>
+                                    </p>
+                                    {% if kelas.guru_username %}
+                                    <p class="text-sm text-gray-600">
+                                        <span class="font-medium">Guru:</span> {{ kelas.guru_username }}
+                                    </p>
+                                    {% endif %}
+                                    {% if kelas.deskripsi %}
+                                    <p class="text-sm text-gray-500 mt-2">{{ kelas.deskripsi }}</p>
+                                    {% endif %}
+                                </div>
+                                
+                                <!-- Stats -->
+                                <div class="mt-4 flex items-center space-x-6">
+                                    <div class="flex items-center text-sm text-gray-500">
+                                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                        </svg>
+                                        {{ kelas.jumlah_siswa or 0 }} siswa
+                                    </div>
+                                    <div class="flex items-center text-sm text-gray-500">
+                                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                        </svg>
+                                        {{ kelas.jumlah_tugas or 0 }} tugas
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col space-y-2">
+                            <a href="{{ url_for('kelas_siswa', id_kelas=kelas.id) }}" 
+                               class="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors duration-200">
+                                Masuk Kelas
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </a>
+                            {% if kelas.tugas_pending and kelas.tugas_pending > 0 %}
+                            <span class="inline-flex items-center px-3 py-1 bg-orange-100 text-orange-800 text-xs font-medium rounded-full">
+                                {{ kelas.tugas_pending }} tugas pending
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="space-y-6">
+        <!-- Gabung Kelas Baru -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-900">Gabung Kelas Baru</h2>
+            </div>
+            <div class="p-6">
+                <p class="text-sm text-gray-600 mb-4">Masukkan kode kelas dari guru Anda untuk bergabung dengan kelas baru.</p>
+                <form action="{{ url_for('masuk_kelas') }}" method="POST" class="space-y-4">
+                    <div>
+                        <label for="kode_kelas" class="block text-sm font-medium text-gray-700 mb-2">Kode Kelas</label>
+                        <input type="text" 
+                               id="kode_kelas"
+                               name="kode_kelas" 
+                               placeholder="Contoh: ABC-123" 
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-mono text-center uppercase"
+                               required>
+                    </div>
+                    <button type="submit" 
+                            class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors duration-200 font-medium">
+                        Gabung Kelas
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Statistik -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-900">Statistik</h2>
+            </div>
+            <div class="p-6">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Total Kelas:</span>
+                        <span class="text-sm font-medium text-gray-900">{{ kelas_list|length }}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Tugas Pending:</span>
+                        <span class="text-sm font-medium text-orange-600">{{ total_tugas_pending or 0 }}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Tugas Selesai:</span>
+                        <span class="text-sm font-medium text-green-600">{{ total_tugas_selesai or 0 }}</span>
+                    </div>
+                    {% if rata_rata_nilai %}
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-600">Rata-rata Nilai:</span>
+                        <span class="text-sm font-medium text-purple-600">{{ rata_rata_nilai }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-900">Quick Actions</h2>
+            </div>
+            <div class="p-6">
+                <div class="space-y-3">
+                    <a href="{{ url_for('dashboard_siswa') }}" 
+                       class="flex items-center p-3 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors duration-200">
+                        <svg class="w-5 h-5 text-blue-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2v0"></path>
+                        </svg>
+                        <div>
+                            <p class="text-sm font-medium text-gray-900">Dashboard</p>
+                            <p class="text-xs text-gray-500">Kembali ke dashboard</p>
+                        </div>
+                    </a>
+                    
+                    <a href="{{ url_for('semua_tugas_siswa') }}" 
+                       class="flex items-center p-3 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-colors duration-200">
+                        <svg class="w-5 h-5 text-orange-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <div>
+                            <p class="text-sm font-medium text-gray-900">Semua Tugas</p>
+                            <p class="text-xs text-gray-500">Lihat semua tugas dari semua kelas</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% else %}
+<!-- Empty State -->
+<div class="bg-white rounded-lg shadow-sm border border-gray-200">
+    <div class="text-center py-12">
+        <svg class="mx-auto h-16 w-16 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+        </svg>
+        <h3 class="mt-4 text-lg font-medium text-gray-900">Belum ada kelas yang diikuti</h3>
+        <p class="mt-2 text-sm text-gray-500">Bergabung dengan kelas pertama Anda menggunakan kode kelas dari guru.</p>
+        
+        <div class="mt-8 max-w-sm mx-auto">
+            <form action="{{ url_for('masuk_kelas') }}" method="POST" class="space-y-4">
+                <div>
+                    <label for="kode_kelas" class="block text-sm font-medium text-gray-700 mb-2">Kode Kelas</label>
+                    <input type="text" 
+                           id="kode_kelas"
+                           name="kode_kelas" 
+                           placeholder="Contoh: ABC-123" 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-mono text-center uppercase"
+                           required>
+                </div>
+                <button type="submit" 
+                        class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors duration-200 font-medium">
+                    Gabung Kelas Pertama
+                </button>
+            </form>
+        </div>
+        
+        <div class="mt-6">
+            <a href="{{ url_for('dashboard_siswa') }}" 
+               class="text-sm text-blue-600 hover:text-blue-800 font-medium">
+                ← Kembali ke Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
